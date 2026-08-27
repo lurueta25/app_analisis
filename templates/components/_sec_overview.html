@@ -1,0 +1,48 @@
+<section id="sec-overview" class="content-section">
+    <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-chart-pie"></i> Sección 1</div>
+        <h2>Panorama General del Catálogo</h2>
+        <p class="section-desc">
+            Análisis cuantitativo de la composición del catálogo global. Las películas representan más de dos tercios del volumen histórico, aunque las series muestran la tasa de adición más acelerada en la era del streaming.
+        </p>
+    </div>
+
+    <div class="kpis-grid">
+        <div class="kpi-card highlight-red">
+            <div class="kpi-icon"><i class="fa-solid fa-film"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-title">Catálogo Completo</span>
+                <strong class="kpi-value">{{ kpis.total_titles if kpis else 0 }}</strong>
+                <span class="kpi-sub">Títulos indexados</span>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-video"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-title">Películas</span>
+                <strong class="kpi-value">{{ kpis.total_movies if kpis else 0 }}</strong>
+                <span class="kpi-sub">~67.5% del volumen</span>
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="fa-solid fa-tv"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-title">Series de TV</span>
+                <strong class="kpi-value">{{ kpis.total_tv_shows if kpis else 0 }}</strong>
+                <span class="kpi-sub">~32.5% del volumen</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-banner">
+        <div class="info-banner-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="info-banner-text">
+            <h4>¿Sabías que?</h4>
+            <p>
+                A pesar de que el formato de película lidera en volumen total histórico, las Series de TV presentan mayor retención de audiencia y engagement semanal prolongado en plataformas de streaming.
+            </p>
+        </div>
+    </div>
+</section>

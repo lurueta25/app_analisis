@@ -1,0 +1,102 @@
+<section id="sec-search" class="content-section highlight-section">
+    <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-list-check"></i> Sección 6</div>
+        <h2>Listado & Explorador de Títulos por Año y Categoría</h2>
+        <p class="section-desc">
+            Selecciona un <strong>Año de Estreno específico</strong>, un <strong>Género</strong> o un <strong>País</strong> para obtener el listado exacto de las películas o series de televisión lanzadas en ese período.
+        </p>
+    </div>
+
+    {# Barra de Controles de Listado #}
+    <div class="list-picker-card">
+        <div class="picker-grid">
+            <div class="picker-box">
+                <label for="picker-exact-year"><i class="fa-solid fa-calendar-star text-red"></i> Año de Estreno</label>
+                <select id="picker-exact-year">
+                    <option value="">Todos los Años (1925 - 2020)</option>
+                    {% if filtros and filtros.anios %}
+                        {% for a in filtros.anios %}
+                            <option value="{{ a }}">Año {{ a }}</option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div class="picker-box">
+                <label for="picker-genre"><i class="fa-solid fa-masks-theater text-red"></i> Género / Categoría</label>
+                <select id="picker-genre">
+                    <option value="">Todos los Géneros</option>
+                    {% if filtros and filtros.generos %}
+                        {% for g in filtros.generos %}
+                            <option value="{{ g }}">{{ g }}</option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+
+            <div class="picker-box">
+                <label for="picker-type"><i class="fa-solid fa-layer-group text-red"></i> Formato</label>
+                <select id="picker-type">
+                    <option value="">Películas y Series</option>
+                    <option value="Movie">Solo Películas</option>
+                    <option value="TV Show">Solo Series de TV</option>
+                </select>
+            </div>
+
+            <div class="picker-box">
+                <label for="picker-country"><i class="fa-solid fa-flag text-red"></i> País de Origen</label>
+                <select id="picker-country">
+                    <option value="">Todos los Países</option>
+                    {% if filtros and filtros.paises %}
+                        {% for p in filtros.paises %}
+                            <option value="{{ p }}">{{ p }}</option>
+                        {% endfor %}
+                    {% endif %}
+                </select>
+            </div>
+        </div>
+
+        <div class="picker-search-sub">
+            <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-title-input" class="search-input"
+                       placeholder="Filtrar también por nombre o palabra clave (opcional)...">
+                <button type="button" id="btn-clear-search" class="btn-clear-search" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-results-meta">
+        <span id="search-results-count">Cargando catálogo...</span>
+        <div class="view-mode-toggles">
+            <button type="button" id="btn-view-grid" class="btn-view-mode active" title="Vista en Tarjetas">
+                <i class="fa-solid fa-border-all"></i>
+            </button>
+            <button type="button" id="btn-view-table" class="btn-view-mode" title="Vista en Tabla">
+                <i class="fa-solid fa-table-list"></i>
+            </button>
+        </div>
+    </div>
+
+    {# Contenedor Dinámico (Grid o Tabla) #}
+    <div class="titles-display-wrapper" id="titles-display-container">
+        <div class="titles-grid" id="titles-explorer-grid">
+            <div class="title-skeleton-loading">
+                <i class="fa-solid fa-spinner fa-spin text-red"></i> Obteniendo listado de títulos...
+            </div>
+        </div>
+    </div>
+
+    {# Paginación #}
+    <div class="pagination-container" id="search-pagination" style="display: none;">
+        <button type="button" id="btn-prev-page" class="btn-secondary" disabled>
+            <i class="fa-solid fa-chevron-left"></i> Anterior
+        </button>
+        <span id="pagination-pages-text" class="pagination-text">Página 1 de 1</span>
+        <button type="button" id="btn-next-page" class="btn-secondary" disabled>
+            Siguiente <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+</section>

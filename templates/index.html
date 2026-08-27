@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Netflix Global Catalog Intelligence Platform{% endblock %}
+
+{% block content %}
+    {# Header Hero Informativo #}
+    {% include "components/_hero.html" %}
+
+    {# Barra de Navegación por Secciones #}
+    {% include "components/_sections_nav.html" %}
+
+    <div class="sections-wrapper">
+        {# Sección 1: Panorama General (KPIs) #}
+        {% include "components/_sec_overview.html" %}
+
+        {# Sección 2: Producción & Distribución Geográfica #}
+        {% include "components/_sec_geo.html" %}
+
+        {# Sección 3: Géneros & Categorías #}
+        {% include "components/_sec_genres.html" %}
+
+        {# Sección 4: Evolución de Estrenos #}
+        {% include "components/_sec_timeline.html" %}
+
+        {# Sección 5: Duraciones, Ratings & Talento #}
+        {% include "components/_sec_runtime_ratings.html" %}
+
+        {# Sección 6: Explorador Dinámico de Títulos por Año/Categoría #}
+        {% include "components/_sec_search.html" %}
+
+        {# Sección 7: Generador de Gráficas & Galería #}
+        {% include "components/_sec_chart_builder.html" %}
+    </div>
+
+    <footer class="app-footer">
+        <p>
+            Netflix Global Catalog Analytics &copy; 2026 &bull; Diseñado con arquitectura Flask POO &bull; MongoDB Atlas Cloud
+        </p>
+    </footer>
+{% endblock %}

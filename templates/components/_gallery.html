@@ -1,0 +1,25 @@
+{% if errores %}
+<div class="error-list">
+    {% for error in errores %}
+    <div class="error">{{ error }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="galeria" id="galeria">
+    {% if resultados %}
+        {% for r in resultados %}
+        <figure>
+            <figcaption>
+                <div>
+                    {{ r.titulo }}
+                    <small>{% for k, v in r.params.items() %}{{ k }}: {{ v }}{{ "; " if not loop.last }}{% endfor %}</small>
+                </div>
+            </figcaption>
+            <img src="/{{ r.imagen }}?v={{ range(1000) | random }}" alt="{{ r.titulo }}">
+        </figure>
+        {% endfor %}
+    {% else %}
+        <div class="empty">Selecciona y genera gráficas para visualizar tus análisis aquí</div>
+    {% endif %}
+</div>

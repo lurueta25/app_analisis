@@ -1,0 +1,27 @@
+<form method="post" action="/generar" id="form-charts">
+    <div class="grid-charts">
+        {% for id, info in opciones.items() %}
+        <div class="card {% if id in seleccionadas %}sel{% endif %}" id="card-{{ id }}">
+            <label>
+                <input type="checkbox" name="charts" value="{{ id }}"
+                       {% if id in seleccionadas %}checked{% endif %}>
+                {{ info.titulo }}
+            </label>
+            <div class="params-box">
+                {% for pname, spec in info.params.items() %}
+                <div>
+                    {{ spec.label }}
+                    <input type="number" name="{{ id }}__{{ pname }}"
+                           value="{{ spec.default }}" min="{{ spec.min }}" max="{{ spec.max }}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="acciones">
+        <button type="submit" class="btn-primary" id="btn-generar" disabled>Generar gráficas</button>
+        <span id="contador">0 seleccionadas</span>
+    </div>
+</form>

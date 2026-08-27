@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: netflix-analytics
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run gunicorn main:app --workers 1 --threads 8 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: netflix_db
+      - key: COLLECTION_NAME
+        value: titles
+      - key: MPLCONFIGDIR
+        value: /tmp/matplotlib

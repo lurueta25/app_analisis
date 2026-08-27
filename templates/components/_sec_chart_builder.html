@@ -1,0 +1,15 @@
+<section id="sec-builder" class="content-section">
+    <div class="section-header">
+        <div class="section-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Sección 7</div>
+        <h2>Generador de Gráficas & Galería Interactiva</h2>
+        <p class="section-desc">
+            Selecciona una o varias gráficas del catálogo, personaliza sus parámetros (Top N, rangos de años, bins) y presiona "Generar Gráficas" para renderizar imágenes en alta resolución adaptadas a los filtros activos.
+        </p>
+    </div>
+
+    {# Formulario y Cards de selección de gráficas #}
+    {% include "components/_chart_cards.html" %}
+
+    {# Galería de Gráficas #}
+    {% include "components/_gallery.html" %}
+</section>
